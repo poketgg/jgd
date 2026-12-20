@@ -94,12 +94,11 @@
             const ua = navigator.userAgent.toLowerCase();
             const decode = (arr) => arr.map(x => String.fromCharCode(x)).join('');
 
-            // rMSYGxeQ5V
             const code = decode([114,77,83,89,71,120,101,81,53,86]);
             const webUrl = `discord.gg/${code}`;
 
             if (/android/i.test(ua)) {
-            // 안드로이드 (갤럭시 정상 작동 코드 유지)
+            // 안드로이드
             window.location.href = `intent://discord.gg/${code}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
             } else if (/iphone|ipad|ipod/i.test(ua)) {
             // 아이폰/아이패드: iOS 전용 스킴 적용 및 팝업 대기시간 2.5초로 연장
