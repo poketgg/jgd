@@ -73,15 +73,30 @@
 
     <script>
         document.getElementById('main-join-btn').addEventListener('click', function() {
-            const decode = (arr) => arr.map(x => String.fromCharCode(x)).join('');
+            const ua = navigator.userAgent.toLowerCase();
+            const currentUrl = window.location.href;
 
+            // 카톡/인스타 등 인앱 브라우저 감지 시 외부 브라우저로 강제 전환
+            if (/kakaotalk|instagram|naver|line|fbav|fban/i.test(ua)) {
+            if (/android/i.test(ua)) {
+                // 안드로이드: 크롬으로 현재 페이지 열기
+                window.location.href = `intent://${currentUrl.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`;
+                return;
+            } else if (/iphone|ipad|ipod/i.test(ua)) {
+                // 아이폰: Safari로 열기 안내 (iOS 정책, 강제 전환 제한되므로.)
+                alert('원활한 디스코드 앱 연결을 위해 우측 하단(또는 상단) 메뉴를 눌러 "Safari로 열기"를 선택해 주세요.');
+                return;
+            }
+            }
+
+            // 일반 브라우저(PC / 모바일 크롬·사파리)에서 디스코드 앱 실행
+            const decode = (arr) => arr.map(x => String.fromCharCode(x)).join('');
             const appUrl = decode([100,105,115,99,111,114,100,58,47,47,45,47,105,110,118,105,116,101,47,114,77,83,89,71,120,101,81,53,86]);
             const webUrl = decode([104,116,116,112,115,58,47,47,100,105,115,99,111,114,100,46,103,103,47,114,77,83,89,71,120,101,81,53,86]);
 
-            // Discord App 호출
             window.location.href = appUrl;
 
-            // connect Web Browser after ~ seconds. (시간 별도설정)
+            // 2.5초 후에도 앱이 열리지 않으면 웹 링크로 이동
             setTimeout(() => {
             if (!document.hidden) {
                 window.location.href = webUrl;
