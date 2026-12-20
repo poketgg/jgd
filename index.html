@@ -101,7 +101,7 @@
 
             if (/android/i.test(ua)) {
             
-            window.location.href = `intent://discord.com/${code}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+            window.location.href = `intent://discord.gg/${code}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
             } else {
             // PC 및 아이폰(Safari) 호출
             window.location.href = appUrl;
