@@ -97,11 +97,11 @@
             
             const code = decode([114,77,83,89,71,120,101,81,53,86]);
             const appUrl = `discord://-/invite/${code}`;
-            const webUrl = `https://discord.gg{code}`;
+            const webUrl = `https://discord.gg/${code}`;
 
             if (/android/i.test(ua)) {
             
-            window.location.href = `intent://https://discord.com{code}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+            window.location.href = `intent://discord.com/${code}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
             } else {
             // PC 및 아이폰(Safari) 호출
             window.location.href = appUrl;
