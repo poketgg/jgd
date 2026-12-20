@@ -60,7 +60,7 @@ body{
 
 #text-overlay {
   position: absolute;
-  top: 30%;
+  top: 250px;
   left: 0; 
 
   width: 100%;
@@ -128,6 +128,14 @@ body{
 #main-join-btn a {
     display: block;
     padding-top: 25px;
+}
+
+#main-join-Description {
+    display: block;
+    text-align: center;
+    margin-top: 50px;
+    font-size: 14px;
+    color: #6c757d;
 }
 
 #main {
