@@ -94,13 +94,14 @@
             const ua = navigator.userAgent.toLowerCase();
             const decode = (arr) => arr.map(x => String.fromCharCode(x)).join('');
 
+            
             const code = decode([114,77,83,89,71,120,101,81,53,86]);
             const appUrl = `discord://-/invite/${code}`;
             const webUrl = `https://discord.gg{code}`;
 
             if (/android/i.test(ua)) {
-            // 안드로이드 크롬 전용 Intent 호출 (앱이 없으면 자동으로 webUrl로 폴백됨.)
-            window.location.href = `intent://-/invite/${code}#Intent;scheme=discord;package=com.discord;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+            
+            window.location.href = `intent://https://discord.com{code}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
             } else {
             // PC 및 아이폰(Safari) 호출
             window.location.href = appUrl;
