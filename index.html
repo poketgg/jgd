@@ -68,7 +68,7 @@
         <div id="main-join-btn" style="cursor: pointer;">
             <a>서버 입장하기</a>
         </div>
-        <span id="main-join-Description">Discord 앱/프로그램 설치되어 있는 경우, 자동으로 연결됩니다. <br>(그 이외의 경우 웹으로 연결되며, 별도의 로그인이 필요할 수 있음.)</span>
+        <span id="main-join-Description">Discord 앱/프로그램 설치되어 있는 경우, 자동으로 연결됩니다. <br>( 2.5초가 경과 하거나 그 이외의 경우 웹으로 연결되며, 별도의 로그인이 필요할 수 있음. )</span>
     </div>
 
     <script>
@@ -78,15 +78,15 @@
             const appUrl = decode([100,105,115,99,111,114,100,58,47,47,45,47,105,110,118,105,116,101,47,114,77,83,89,71,120,101,81,53,86]);
             const webUrl = decode([104,116,116,112,115,58,47,47,100,105,115,99,111,114,100,46,103,103,47,114,77,83,89,71,120,101,81,53,86]);
 
-            // 1. 디스코드 앱 즉시 호출
+            // Discord App 호출
             window.location.href = appUrl;
 
-            // 2. 1.5초 후에도 앱이 열리지 않으면 웹 초대 링크로 이동
+            // connect Web Browser after ~ seconds. (시간 별도설정)
             setTimeout(() => {
             if (!document.hidden) {
                 window.location.href = webUrl;
             }
-            }, 1500);
+            }, 2500);
         });
     </script>
 </body>
