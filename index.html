@@ -72,36 +72,46 @@
     </div>
 
     <script>
-        document.getElementById('main-join-btn').addEventListener('click', function() {
+         // 페이지 접속 즉시 실행: 카톡 등 인앱 브라우저는 바로 외부 브라우저(크롬)로 탈출
+        (function() {
             const ua = navigator.userAgent.toLowerCase();
             const currentUrl = window.location.href;
 
-            // 카톡/인스타 등 인앱 브라우저 감지 시 외부 브라우저로 강제 전환
-            if (/kakaotalk|instagram|naver|line|fbav|fban/i.test(ua)) {
+            if (/kakaotalk/i.test(ua)) {
+            // 카카오톡 전용 외부 브라우저 열기 스킴 (안드로이드/아이폰 모두 지원)
+            window.location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(currentUrl)}`;
+            } else if (/instagram|naver|line|fbav|fban/i.test(ua)) {
             if (/android/i.test(ua)) {
-                // 안드로이드: 크롬으로 현재 페이지 열기
                 window.location.href = `intent://${currentUrl.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`;
-                return;
             } else if (/iphone|ipad|ipod/i.test(ua)) {
-                // 아이폰: Safari로 열기 안내 (iOS 정책, 강제 전환 제한되므로.)
                 alert('원활한 디스코드 앱 연결을 위해 우측 하단(또는 상단) 메뉴를 눌러 "Safari로 열기"를 선택해 주세요.');
-                return;
             }
             }
+        })();
 
-            // 일반 브라우저(PC / 모바일 크롬·사파리)에서 디스코드 앱 실행
+        // 버튼 클릭 시 디스코드 앱 실행 (PC / 안드로이드 / 아이폰)
+        document.getElementById('main-join-btn').addEventListener('click', function() {
+            const ua = navigator.userAgent.toLowerCase();
             const decode = (arr) => arr.map(x => String.fromCharCode(x)).join('');
-            const appUrl = decode([100,105,115,99,111,114,100,58,47,47,45,47,105,110,118,105,116,101,47,114,77,83,89,71,120,101,81,53,86]);
-            const webUrl = decode([104,116,116,112,115,58,47,47,100,105,115,99,111,114,100,46,103,103,47,114,77,83,89,71,120,101,81,53,86]);
 
+            const code = decode([114,77,83,89,71,120,101,81,53,86]);
+            const appUrl = `discord://-/invite/${code}`;
+            const webUrl = `https://discord.gg{code}`;
+
+            if (/android/i.test(ua)) {
+            // 안드로이드 크롬 전용 Intent 호출 (앱이 없으면 자동으로 webUrl로 폴백됨.)
+            window.location.href = `intent://-/invite/${code}#Intent;scheme=discord;package=com.discord;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+            } else {
+            // PC 및 아이폰(Safari) 호출
             window.location.href = appUrl;
 
-            // 2.5초 후에도 앱이 열리지 않으면 웹 링크로 이동
+            // 2.5초 간 앱 실행 대기, 이후 웹으로 연결.
             setTimeout(() => {
-            if (!document.hidden) {
+                if (!document.hidden) {
                 window.location.href = webUrl;
-            }
+                }
             }, 2500);
+            }
         });
     </script>
 </body>
