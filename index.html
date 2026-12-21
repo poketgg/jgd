@@ -96,20 +96,28 @@
 
             
             const code = decode([114,77,83,89,71,120,101,81,53,86]);
-            const webUrl = `https://discord.gg/${code}`;
+
+            // https://discord.com
+            const baseInviteUrl = decode([104,116,116,112,115,58,47,47,100,105,115,99,111,114,100,46,99,111,109,47,105,110,118,105,116,101,47]);
+            // https://discord.gg
+            const baseGgUrl = decode([104,116,116,112,115,58,47,47,100,105,115,99,111,114,100,46,103,103,47]);
+
+            const fullInviteUrl = baseInviteUrl + code;
+
+            const webUrl = baseGgUrl + code;
 
             if (/android/i.test(ua)) {
             
             window.location.href = `intent://discord.gg/${code}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
             } else if (/iphone|ipad|ipod/i.test(ua)) {
-            // 아이폰/아이패드: iOS 전용 스킴 적용 및 팝업 대기시간 2.5초로 연장
-            window.location.href = `discord://discord.gg/${code}`;
+            // 아이폰/아이패드: iOS 전용 스킴 적용 및 팝업 대기시간 2.0초로 연장
+            window.location.href = `discord://-/invite/${code}`;
 
             setTimeout(() => {
                 if (!document.hidden) {
                 window.location.href = webUrl;
                 }
-            }, 2500);
+            }, 2000);
             } else {
             // PC (Windows / Mac)
             window.location.href = `discord://-/invite/${code}`;
