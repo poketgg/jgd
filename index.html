@@ -69,6 +69,7 @@
             <a>서버 입장하기</a>
         </div>
         <span id="main-join-Description">Discord 앱/프로그램 설치되어 있는 경우, 자동으로 연결됩니다. <br>( 2.5초가 경과 하거나 그 이외의 경우 웹으로 연결되며, 별도의 로그인이 필요할 수 있음. )</span>
+        <span id="main-join-Description-2">* iOS는 보안정책 상 외부 브라우저 자동 전환 X, 크롬/사파리로 실행해야 할 수 있음.</span>
     </div>
 
     <script>
@@ -80,7 +81,7 @@
             if (/kakaotalk/i.test(ua)) {
             // 카카오톡 전용 외부 브라우저 열기 스킴 (안드로이드/아이폰 모두 지원)
             window.location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(currentUrl)}`;
-            } else if (/instagram|naver|line|fbav|fban/i.test(ua)) {
+            } else if (/instagram|discord|naver|line|fbav|fban/i.test(ua)) {
             if (/android/i.test(ua)) {
                 window.location.href = `intent://${currentUrl.replace(/^https?:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`;
             } else if (/iphone|ipad|ipod/i.test(ua)) {
