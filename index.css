@@ -138,6 +138,14 @@ body{
     color: #6c757d;
 }
 
+#main-join-Description-2 {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #6c757d;
+}
+
 #main {
     margin-top: 100px;
     width:100%;
