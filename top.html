@@ -4,31 +4,28 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/top_menu/top.css">
+    <link rel="stylesheet" href="./top.css">
 
-    <title>[WEB] 코드메이커스</title>
+    <title>top Menu Bar_include</title>
 </head>
 <body>
-    
-
     <div class="menu">
-        <div id="top">
-            <img src="./img/server_title.jpg" width="50px" style="margin-bottom: -10px; padding-left: 15px;"><a class="top_title">잠겜동</a>
+        <div class="menu_inner">
+            <a id="top" class="brand_link" href="./index.html">
+                <img src="./img/server_title.jpg" alt="잠겜동 로고" class="brand_logo">
+                <span class="top_title">잠겜동</span>
+            </a>
+            <div class="menu_box">
+                <nav class="clearfix">
+                    <ul class="clearfix">
+                        <li><a href="./index.html">Home</a></li>
+                        <li class="nav_divider" aria-hidden="true">|</li>
+                        <li><a href="./status.html">Server Status</a></li>
+                    </ul>
+                    <a id="pull" href="#"></a>
+                </nav>
+            </div>
         </div>
-        <div class="menu_box">
-            <nav class="clearfix">
-                <ul class="clearfix">
-                    <li><a href="./index.html">Home</a></li> <!--""<-여기 부분에 URL 작성하면 됨-->
-                    <li>|</li>
-                    <li><a href="./status.html">Server Status</a></li>
-                </ul>
-                <a id="pull" href="#"></a>
-            </nav>
-        </div>
-        
     </div>
 </body>
 </html>
-<header>
-        
-    </header>

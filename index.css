@@ -1,183 +1,306 @@
-body{
-        margin: auto;
-        width: 100%;
-    }
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
 
-    #api{
-        margin: auto;
-        margin-top: 100px;
-        max-width: 1100px;
-    }
-
-    .discord-widget{
-        line-height: 51px !important;
-        font-size: 20px !important;
-        font-family: 'Gothic A1', sans-serif !important;
-    }
-
-    .discord-channel{
-        width: 100% !important;
-        text-align: left !important;
-    }
-    
-    .discord-title{
-        height: 40px !important;
-        font-family: 'IBM Plex Sans KR', sans-serif !important;
-    }
-    .discord-join{
-        font-family: 'IBM Plex Sans KR', sans-serif !important;
-        height: 40px !important;
-    }
-
-
-/*main*/
-
-#main-title{
-    width: 100%;
-    height: 25rem;
-
-    margin-top: -15px;
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
-#main-img{
+body {
+    margin: auto;
+    width: 100%;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 62%, rgba(88, 101, 242, 0.18), transparent 48%),
+        radial-gradient(circle at 80% 25%, rgba(139, 92, 246, 0.14), transparent 40%),
+        #050616;
+    color: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+}
+
+#api {
+    margin: 24px auto 80px;
+    max-width: 1060px;
+    padding: 28px;
+    background: rgba(14, 17, 44, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+}
+
+.discord-widget {
+    line-height: 51px !important;
+    font-size: 20px !important;
+    font-family: 'Noto Sans KR', sans-serif !important;
+}
+
+.discord-channel {
+    width: 100% !important;
+    text-align: left !important;
+}
+
+.discord-title {
+    height: 40px !important;
+    font-family: 'IBM Plex Sans KR', sans-serif !important;
+}
+
+.discord-join {
+    font-family: 'IBM Plex Sans KR', sans-serif !important;
+    height: 40px !important;
+}
+
+/* main */
+#main-title {
     position: relative;
-}
-
-#main-img img{
     width: 100%;
-    height: 25rem;
+    height: 32rem;
+    margin-top: 40px;
+    overflow: hidden;
 }
 
-#color-overlay{
-    position:absolute;
-    top: 120px;
+#main-img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+#main-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    filter: saturate(1.08) contrast(1.04);
+}
+
+#color-overlay {
+    position: absolute;
+    inset: 0;
+    top: 0;
     left: 0;
     width: 100%;
-    height: 25.3rem;
-
-    background-color: rgba(0, 0, 0, 0.62);
+    height: 100%;
+    background:
+        linear-gradient(180deg,
+            rgba(5, 6, 22, 0.84) 0%,
+            rgba(5, 6, 22, 0.44) 28%,
+            rgba(5, 6, 22, 0.76) 64%,
+            #050616 100%);
+    pointer-events: none;
 }
 
 #text-overlay {
-  position: absolute;
-  top: 250px;
-  left: 0; 
-
-  width: 100%;
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px 44px;
+    gap: 10px;
 }
 
 #text-overlay a {
-    color: white; 
-    font-size: 50px; 
-
-    font-family: 'Gothic A1', sans-serif;
-    font-weight: 700;
-
+    color: #ffffff;
+    font-size: clamp(38px, 6vw, 58px);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
     width: 100%;
-
     display: block;
     text-align: center;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
 }
 
-#text-overlay span{
-    color: white; 
-    font-size: 25px; 
+#text-overlay span {
+    color: rgba(235, 238, 255, 0.9);
+    font-size: clamp(16px, 2.3vw, 23px);
     text-align: center;
-
-    font-family: 'Gothic A1', sans-serif;
+    font-family: 'Noto Sans KR', sans-serif;
     font-weight: 400;
-
+    letter-spacing: 0.01em;
     display: block;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+}
+
+.invite-card {
+    max-width: 580px;
+    margin: -36px auto 96px;
+    padding: 44px 32px 36px;
+    position: relative;
+    z-index: 2;
+    background: rgba(14, 17, 44, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 26px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.invite-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    margin-bottom: 22px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c7d2fe;
+    background: rgba(88, 101, 242, 0.18);
+    border: 1px solid rgba(88, 101, 242, 0.35);
+}
+
+.invite-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3ba55d;
+    box-shadow: 0 0 10px #3ba55d;
+}
+
+#main {
+    margin-top: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 18px;
+    color: rgba(235, 238, 255, 0.92);
+}
+
+#main img {
+    margin-bottom: 24px;
+    filter: drop-shadow(0 10px 24px rgba(88, 101, 242, 0.3));
+}
+
+#main span {
+    display: block;
+    line-height: 1.75;
+}
+
+#main b {
+    color: #ffffff;
+    background: rgba(88, 101, 242, 0.28);
+    padding: 1px 7px;
+    border-radius: 6px;
+}
+
+#main-btn {
+    width: 100%;
+    margin-top: 28px;
+    margin-bottom: 0;
     text-align: center;
 }
 
-#main-btn{
-    width: 100%;
-    margin-top: 90px;
-
-    margin-bottom: 130px;
-}
-
-#main-join-btn{
-    width: 200px;
-    height: 80px;
+#main-join-btn {
+    width: min(100%, 280px);
+    height: 64px;
     margin: auto;
-
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    font-family: 'Gothic A1', sans-serif;
-    font-weight: 400;
-
-    font-size: 25px;
-    
-    background-color: rgb(120, 1, 255);
-    color: white;
-
-    border-radius: 10px;
-    box-shadow: 5px 5px 5px gray;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    background: linear-gradient(135deg, #5865f2 0%, #7357f5 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    box-shadow: 0 14px 32px rgba(88, 101, 242, 0.42);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
-#main-join-btn:hover{
-    color: rgb(255, 193, 78);
+#main-join-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.07);
+    box-shadow: 0 18px 38px rgba(88, 101, 242, 0.55);
+    color: #fff3c4;
 }
 
-#main-join-btn:active{
-    color: rgb(255, 123, 0);
-    box-shadow: inset 0px 0px 10px 0px rgb(65, 65, 65);
+#main-join-btn:active {
+    transform: translateY(0);
+    color: #ffd479;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
 #main-join-btn a {
     display: block;
-    padding-top: 25px;
+    padding-top: 0;
+}
+
+.notice-details {
+    margin-top: 24px;
+    text-align: left;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 16px;
+}
+
+.notice-details summary {
+    cursor: pointer;
+    list-style: none;
+    text-align: center;
+    font-size: 13px;
+    color: #9aa3c7;
+    transition: color 0.15s ease;
+}
+
+.notice-details summary:hover {
+    color: #d6dcf5;
 }
 
 #main-join-Description {
     display: block;
     text-align: center;
-    margin-top: 50px;
-    font-size: 14px;
-    color: #6c757d;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #9aa3c7;
 }
 
 #main-join-Description-2 {
     display: block;
     text-align: center;
-    margin-top: 30px;
-    font-size: 14px;
-    color: #6c757d;
-}
-
-#main {
-    margin-top: 100px;
-    width:100%;
-    text-align: center;
-
-    font-size: 23px;
-}
-
-#main img{
-    margin-bottom: 60px;
-}
-
-#main span {
-    line-height: 50px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #7c85ab;
 }
 
 @media (max-width: 550px) {
-    #main img{
-        max-width: 200px;
+    #main-title {
+        height: 21rem;
     }
 
-    #main span{
-        font-size: 16.5px;
+    .invite-card {
+        margin: -24px 16px 64px;
+        padding: 32px 20px 26px;
+        border-radius: 22px;
+    }
+
+    #main img {
+        max-width: 185px;
+    }
+
+    #main span {
+        font-size: 15px;
     }
 }
 
 @media (max-width: 350px) {
-    #main img{
-        max-width: 180px;
+    #main img {
+        max-width: 155px;
     }
 
-    #main span{
-        font-size: 14.5px;
+    #main span {
+        font-size: 13.5px;
     }
 }
+/*=========================*/
+

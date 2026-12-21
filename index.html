@@ -16,9 +16,10 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="./top.css">
+    <link rel="stylesheet" href="./footer.css">
     <link rel="stylesheet" href="./index.css">
     <link rel="import" href="./top.html">
-
+    <link rel="import" href="./footer.html">
     <title>[Discord] 잠겜동</title>
 </head>
 
@@ -33,6 +34,7 @@
                     xhttp.onreadystatechange = function () {
                         if (this.readyState == 4 && this.status == 200) {
                             el.outerHTML = this.responseText;
+                            window.initFooterClock();
                         }
                     };
                     xhttp.open('GET', includePath, true);
@@ -42,35 +44,48 @@
         });
     </script>
 
-    <div id="top" style="margin-bottom: 85px;">
+    <div id="top" style="margin-bottom: 0;">
         <div data-include-path="./top.html"></div>
     </div>
 
     <div id="main-title">
         <div id="main-img">
-            <img src="./img/main-img.jpg">
+            <img src="./img/main-img.jpg" alt="잠겜동 배너 이미지">
         </div>
 
         <div id="color-overlay"></div>
 
         <div id="text-overlay">
-            <a>잠겜동</a><br>
-            <span>Game & Friendship　Discord Channel.</span>
+            <a>잠겜동</a>
+            <span>Game & Friendship Discord Channel.</span>
         </div>
-    </div>
-    
-    <div id="main">
-        <img src="./img/discord.svg" width="250px"><br>
-        <span>해당 링크는 유효기간이 <b>영구</b> 인 디스코드 링크입니다.<br> 입장하시려면 아래 버튼을 눌러주세요.</span>
     </div>
 
-    <div id="main-btn">
-        <div id="main-join-btn" style="cursor: pointer;">
-            <a>서버 입장하기</a>
+    <section class="invite-card">
+        <div style="text-align: center;">
+            <span class="invite-badge">
+                <span class="invite-dot"></span>
+                영구 초대 링크 · 바로 연결
+            </span>
         </div>
-        <span id="main-join-Description">Discord 앱/프로그램 설치되어 있는 경우, 자동으로 연결됩니다. <br>( 2.5초가 경과 하거나 그 이외의 경우 웹으로 연결되며, 별도의 로그인이 필요할 수 있음. )</span>
-        <span id="main-join-Description-2">* iOS는 보안정책 상 외부 브라우저 자동 전환 X, 크롬/사파리로 실행해야 할 수 있음.</span>
-    </div>
+
+        <div id="main">
+            <img src="./img/discord.svg" width="220px" alt="Discord">
+            <span>해당 링크는 유효기간이 <b>영구</b> 인 디스코드 링크입니다.<br> 입장하시려면 아래 버튼을 눌러주세요.</span>
+        </div>
+
+        <div id="main-btn">
+            <div id="main-join-btn" style="cursor: pointer;">
+                <a>서버 입장하기</a>
+            </div>
+
+            <details class="notice-details">
+                <summary>연결 안내 보기</summary>
+                <span id="main-join-Description">Discord 앱/프로그램 설치되어 있는 경우, 자동으로 연결됩니다. <br>( 2.5초가 경과 하거나 그 이외의 경우 웹으로 연결되며, 별도의 로그인이 필요할 수 있음. )</span>
+                <span id="main-join-Description-2">* iOS는 보안정책 상 외부 브라우저 자동 전환 X, 크롬/사파리로 실행해야 할 수 있음.</span>
+            </details>
+        </div>
+    </section>
 
     <script>
          // 페이지 접속 즉시 실행: 카톡 등 인앱 브라우저는 바로 외부 브라우저(크롬)로 탈출
@@ -95,7 +110,7 @@
             const ua = navigator.userAgent.toLowerCase();
             const decode = (arr) => arr.map(x => String.fromCharCode(x)).join('');
 
-            
+
             const code = decode([114,77,83,89,71,120,101,81,53,86]);
 
             // https://discord.com
@@ -108,7 +123,7 @@
             const webUrl = baseGgUrl + code;
 
             if (/android/i.test(ua)) {
-            
+
             window.location.href = `intent://discord.gg/${code}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
             } else if (/iphone|ipad|ipod/i.test(ua)) {
             // 아이폰/아이패드: iOS 전용 스킴 적용 및 팝업 대기시간 2.0초로 연장
@@ -132,5 +147,9 @@
             }
         });
     </script>
+
+    <div data-include-path="./footer.html"></div>
+    <script src="./footer.js"></script>
+
 </body>
 </html>
